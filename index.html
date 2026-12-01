@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tassie’s Private Pole Dance Class — VIP Client Social | Platonik Beauty</title>
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Cormorant Garamond for soft-glam editorial headings and Inter for crisp legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind custom theme tokens for the soft-glam palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            glam: {
+              bg: '#FAF7FF',
+              surface: '#FFFFFF',
+              lilac: '#EDE4FF',
+              lilacDeep: '#D8C5FF',
+              violet: '#7C4DFF',
+              violetDark: '#5B2FD6',
+              pink: '#FFE3F1',
+              pinkDeep: '#F6B8D8',
+              rose: '#C94B8B',
+              mint: '#DDFBF0',
+              mintDeep: '#9CE8CE',
+              teal: '#1F7A63',
+              ink: '#241B35',
+              muted: '#655A7A',
+            }
+          },
+          boxShadow: {
+            'soft': '0 18px 45px -15px rgba(124, 77, 255, 0.14), 0 6px 18px -8px rgba(201, 75, 139, 0.08)',
+            'card': '0 10px 30px -10px rgba(36, 27, 53, 0.08)',
+            'glow': '0 0 0 4px rgba(124, 77, 255, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth ambient background gradients and subtle motion */
+    body {
+      background-color: #FAF7FF;
+      color: #241B35;
+      overflow-x: hidden;
+    }
+
+    .ambient-backdrop {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(237, 228, 255, 0.92) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(255, 227, 241, 0.88) 0%, transparent 40%),
+        radial-gradient(circle at 78% 78%, rgba(221, 251, 240, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 22% 85%, rgba(216, 197, 255, 0.45) 0%, transparent 42%);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(216, 197, 255, 0.65);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8C5FF;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="ambient-backdrop min-h-screen font-sans antialiased selection:bg-glam-pink selection:text-glam-ink">
+
+  <!-- Top Utility / Share Bar -->
+  <header class="w-full pt-5 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-glam-lilacDeep/70 shadow-sm text-xs font-medium text-glam-muted">
+        <span class="w-2 h-2 rounded-full bg-glam-teal animate-pulse"></span>
+        <span>VIP Client Social • Wed, Dec 16 @ 3:30 PM • Oakland Pole + Dance</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="quickCopyInviteBtn"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-white hover:bg-glam-lilac/60 text-glam-ink border border-glam-lilacDeep transition cursor-pointer shadow-sm"
+        >
+          <!-- Link Icon -->
+          <svg class="w-3.5 h-3.5 text-glam-violet" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+          <span id="quickCopyLabel">Copy Invitation Link</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+    <!-- Hero Invitation Card -->
+    <section class="glass-card rounded-3xl p-6 sm:p-10 lg:p-12 shadow-soft relative overflow-hidden">
+      <!-- Decorative Soft-Glam Accent Orbs -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-glam-pink/70 blur-2xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-20 -left-16 w-64 h-64 rounded-full bg-glam-mint/80 blur-2xl"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-glam-lilac text-glam-violetDark border border-glam-lilacDeep">
+              Hosted by Tassie | Platonik Beauty
+            </span>
+            <span class="px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-glam-mint text-glam-teal border border-glam-mintDeep">
+              Platonik Beauty VIP Client Social
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.06] tracking-tight text-glam-ink">
+            Tassie’s Private Pole Dance Class — <span class="italic text-glam-violet">Come Dance With Me!</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-glam-muted leading-relaxed">
+            You’re personally invited to a VIP client social &amp; private group pole dance class hosted by
+            <strong class="font-semibold text-glam-ink">Tassie | Platonik Beauty</strong> on
+            <strong class="font-semibold text-glam-ink">Wednesday, December 16, 2026 at 3:30 PM</strong> at
+            <a href="https://www.poleanddancestudios.com/oak-studio" target="_blank" rel="noopener noreferrer" class="font-semibold text-glam-violetDark underline decoration-glam-lilacDeep hover:text-glam-rose transition">Oakland Pole + Dance</a>
+            (<strong class="font-semibold text-glam-ink">362 Grand Ave, Oakland, CA</strong>).
+          </p>
+
+          <!-- Fee & Payment Quick Pill Banner -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/95 border border-glam-lilacDeep shadow-sm">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-glam-mint text-glam-teal border border-glam-mintDeep">
+              $50 per person
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-glam-ink">
+              Accepted via <strong class="text-glam-violetDark">Venmo, Apple Pay, or Zelle</strong>
+            </span>
+          </div>
+
+          <!-- Host Clarification Callout -->
+          <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-glam-lilac/70 via-glam-pink/60 to-glam-mint/65 border border-white/90 shadow-sm">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-sm text-glam-rose">
+                <!-- Sparkle Heart SVG -->
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+              <div class="space-y-1">
+                <p class="text-sm font-semibold text-glam-ink">
+                  Private Group Class: Tassie is hosting &amp; joining alongside you — personally taught by Amy Bond!
+                </p>
+                <p class="text-xs sm:text-sm text-glam-muted leading-relaxed">
+                  Taught personally by <strong class="font-semibold text-glam-ink">Amy Bond</strong>, PDX CEO of Pole + Dance Studios (<a href="https://www.instagram.com/amythepoledancer/" target="_blank" rel="noopener noreferrer" class="font-semibold text-glam-violetDark underline decoration-glam-lilacDeep hover:text-glam-rose transition">@Amythepoledancer</a>). All levels are welcome and zero prior experience is required — just come vibe, move, and celebrate together!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#rsvp-section"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-glam-violet to-glam-rose hover:opacity-95 transition shadow-md cursor-pointer"
+            >
+              <span>RSVP for Dec 16</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              id="heroDownloadIcsBtn"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold text-glam-ink bg-white hover:bg-glam-mint/50 border border-glam-lilacDeep transition cursor-pointer shadow-sm"
+            >
+              <svg class="w-4 h-4 text-glam-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Add to Calendar (.ics)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Showcase / Event Snapshot Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-white/95 border border-glam-lilacDeep/80 p-6 shadow-card space-y-5 float-slow">
+            <!-- Custom Soft-Glam Illustration Header -->
+            <div class="rounded-2xl bg-gradient-to-br from-glam-lilac via-glam-pink/80 to-glam-mint/80 p-5 relative overflow-hidden">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-white/85 text-[11px] font-semibold uppercase tracking-wider text-glam-violetDark">
+                  Platonik Beauty
+                </span>
+                <span class="text-xs font-semibold text-glam-ink/80">Oakland, CA</span>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between gap-4">
+                <div>
+                  <p class="font-serif text-2xl sm:text-3xl font-semibold text-glam-ink leading-tight">
+                    Wed, Dec 16 • 3:30 PM
+                  </p>
+                  <p class="text-xs sm:text-sm font-medium text-glam-muted mt-0.5">
+                    2026 • VIP Client Social
+                  </p>
+                </div>
+
+                <!-- Bespoke Inline SVG Emblem -->
+                <div class="w-16 h-16 rounded-2xl bg-white/85 flex items-center justify-center shadow-sm shrink-0">
+                  <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="28" fill="#F5EEFF" />
+                    <line x1="38" y1="10" x2="38" y2="54" stroke="#7C4DFF" stroke-width="3.5" stroke-linecap="round" />
+                    <path d="M38 22C29 22 23 27 23 34C23 40 28 43 34 42" stroke="#C94B8B" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="20" cy="18" r="3" fill="#1F7A63" />
+                    <path d="M47 45L48.6 48.4L52 50L48.6 51.6L47 55L45.4 51.6L42 50L45.4 48.4L47 45Z" fill="#7C4DFF" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event Details List -->
+            <div class="space-y-3.5 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-glam-lilac flex items-center justify-center text-glam-violet shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-glam-ink">Hosted By</p>
+                  <p class="text-glam-muted">Tassie | Platonik Beauty (taking the class alongside you)</p>
+                </div>
+              </div>
+
+              <!-- Private Instructor Spotlight -->
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-glam-pink flex items-center justify-center text-glam-rose shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg>
+                </div>
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <p class="font-semibold text-glam-ink">Private Instructor</p>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-glam-lilac text-glam-violetDark border border-glam-lilacDeep">
+                      PDX CEO
+                    </span>
+                  </div>
+                  <p class="text-glam-muted">
+                    <strong class="font-semibold text-glam-ink">Amy Bond</strong> • PDX CEO of Pole + Dance Studios
+                  </p>
+                  <a
+                    href="https://www.instagram.com/amythepoledancer/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-glam-pink/75 hover:bg-glam-pink text-glam-rose text-xs font-semibold border border-glam-pinkDeep transition"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                    <span>@Amythepoledancer</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-glam-mint flex items-center justify-center text-glam-teal shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-semibold text-glam-ink">Date &amp; Time</p>
+                  <p class="text-glam-muted">Wednesday, December 16, 2026 • Starts at 3:30 PM PST (arrive by 3:15 PM)</p>
+                </div>
+              </div>
+
+              <!-- Fee & Accepted Payment Methods -->
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-xl bg-glam-lilac flex items-center justify-center text-glam-violet shrink-0 mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div class="space-y-1.5 flex-1">
+                  <p class="font-semibold text-glam-ink">Class Fee ($50/person) &amp; Handles</p>
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    <button type="button" data-copy-handle="@platonikbeauty" data-copy-label="Venmo handle" class="copy-handle-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-glam-lilac/65 hover:bg-glam-lilac text-glam-violetDark font-semibold border border-glam-lilacDeep transition cursor-pointer">
+                      <span>Venmo: @platonikbeauty</span>
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    </button>
+                    <button type="button" data-copy-handle="(510) 697-9067" data-copy-label="Apple Pay / Zelle number" class="copy-handle-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-glam-mint/70 hover:bg-glam-mint text-glam-teal font-semibold border border-glam-mintDeep transition cursor-pointer">
+                      <span>Apple Pay / Zelle: (510) 697-9067</span>
+                      <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Guest Response Counters -->
+            <div class="pt-3 border-t border-glam-lilac">
+              <div class="flex items-center justify-between text-xs font-semibold text-glam-muted mb-2.5">
+                <span>Current Circle Pulse</span>
+                <span id="totalRsvpBadge" class="px-2.5 py-0.5 rounded-full bg-glam-lilac text-glam-violetDark">0 RSVPs logged</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-2xl bg-glam-mint/65 border border-glam-mintDeep/60 p-2.5">
+                  <p id="countYes" class="text-lg font-bold text-glam-teal">0</p>
+                  <p class="text-[11px] font-medium text-glam-ink/80">Yes, I’m in!</p>
+                </div>
+                <div class="rounded-2xl bg-glam-lilac/65 border border-glam-lilacDeep/60 p-2.5">
+                  <p id="countMaybe" class="text-lg font-bold text-glam-violetDark">0</p>
+                  <p class="text-[11px] font-medium text-glam-ink/80">Maybe</p>
+                </div>
+                <div class="rounded-2xl bg-glam-pink/65 border border-glam-pinkDeep/60 p-2.5">
+                  <p id="countNo" class="text-lg font-bold text-glam-rose">0</p>
+                  <p class="text-[11px] font-medium text-glam-ink/80">Can’t make it</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What to Expect & Good-to-Know Strip -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="glass-card rounded-3xl p-6 shadow-card space-y-2.5">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-glam-lilac text-glam-violet font-semibold text-sm">01</span>
+        <h2 class="font-serif text-2xl font-semibold text-glam-ink">VIP Client Social &amp; Instructor</h2>
+        <p class="text-sm text-glam-muted leading-relaxed">
+          Tassie of Platonik Beauty reserved an exclusive afternoon session at <a href="https://www.poleanddancestudios.com/oak-studio" target="_blank" rel="noopener noreferrer" class="font-semibold text-glam-violetDark underline">Oakland Pole + Dance</a> to celebrate favorite clients and dance right alongside you.
+        </p>
+        <p class="text-xs sm:text-sm text-glam-muted leading-relaxed">
+          All levels are welcome—your ticket includes an exclusive private session taught personally by <strong class="text-glam-ink">Amy Bond</strong> (<a href="https://www.instagram.com/amythepoledancer/" target="_blank" rel="noopener noreferrer" class="font-semibold text-glam-violetDark underline hover:text-glam-rose transition">@Amythepoledancer</a>), PDX CEO of Pole + Dance Studios.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 shadow-card space-y-2.5">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-glam-pink text-glam-rose font-semibold text-sm">02</span>
+        <h2 class="font-serif text-2xl font-semibold text-glam-ink">Arrival, Parking &amp; Amenities</h2>
+        <ul class="space-y-2 text-xs sm:text-sm text-glam-muted leading-relaxed list-disc pl-4 marker:text-glam-rose">
+          <li>
+            <strong class="text-glam-ink">Finding the Door:</strong> Street-level storefront at <strong class="text-glam-ink">362 Grand Ave</strong> next to the UPS Store (between Perkins St &amp; Staten Ave). Look for the studio logo on the glass door and knock upon arrival to be let in.
+          </li>
+          <li>
+            <strong class="text-glam-ink">Parking Tips:</strong> Metered street parking on Grand Ave or residential street parking behind the studio (turn up Perkins St or Staten Ave). Allow extra time near Lake Merritt and avoid leaving valuables in your car.
+          </li>
+          <li>
+            <strong class="text-glam-ink">Inside the Studio:</strong> Open cubbies for your belongings, water refill stations, and yoga mats are provided on site.
+          </li>
+        </ul>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 shadow-card space-y-2.5">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-glam-mint text-glam-teal font-semibold text-sm">03</span>
+        <h2 class="font-serif text-2xl font-semibold text-glam-ink">What to Wear &amp; Studio Prep</h2>
+        <p class="text-sm font-semibold text-glam-ink">Wear what makes you feel good!</p>
+        <ul class="space-y-2 text-xs sm:text-sm text-glam-muted leading-relaxed list-disc pl-4 marker:text-glam-teal">
+          <li>
+            <strong class="text-glam-ink">Pole Grip &amp; Base Attire:</strong> Short-shorts paired with a tank top, crop top, or sports bra are recommended instead of leggings—exposed skin helps you stick to the pole safely, whereas fabric slides.
+          </li>
+          <li>
+            <strong class="text-glam-ink">Style Freedom &amp; Footwear Rule:</strong> Bodysuits, lingerie, microkinis, and spicy outfits are all welcome (though never expected). Heels are completely optional, too—however, <strong class="text-glam-ink">if worn, the studio requires Pleasers or similar stripper-style platform heels</strong>.
+          </li>
+          <li>
+            <strong class="text-glam-ink">Studio Policy &amp; Extras:</strong> Bring kneepads and socks if you have them, and skip body lotions or oils on class day so your grip stays secure. Per studio rules, intimate areas and nipples must remain covered at all times.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interactive RSVP & Confirmation Section -->
+    <section id="rsvp-section" class="glass-card rounded-3xl p-6 sm:p-10 shadow-soft">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center space-y-2 mb-8">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold bg-glam-pink text-glam-rose border border-glam-pinkDeep">
+            VIP Client Social RSVP
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-glam-ink">
+            Reserve Your Spot With Tassie
+          </h2>
+          <p class="text-sm sm:text-base text-glam-muted">
+            Wednesday, December 16, 2026 at 3:30 PM • Oakland Pole + Dance (362 Grand Ave, Oakland) • <strong class="text-glam-ink">$50 / person</strong>
+          </p>
+        </div>
+
+        <!-- Fee & Payment Info Callout Box inside RSVP Section -->
+        <div class="mb-7 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-glam-mint/60 via-white to-glam-lilac/60 border border-glam-lilacDeep space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-glam-teal text-white">
+                $50 Per Person
+              </span>
+              <span class="text-sm font-semibold text-glam-ink">
+                Send via Venmo, Apple Pay, or Zelle (Tap to Copy)
+              </span>
+            </div>
+            <span class="text-xs font-medium text-glam-muted">No cash accepted</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button
+              type="button"
+              data-copy-handle="@platonikbeauty"
+              data-copy-label="Venmo (@platonikbeauty)"
+              class="copy-handle-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-glam-lilac/50 border border-glam-lilacDeep text-left transition cursor-pointer shadow-sm"
+            >
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-glam-violetDark">Venmo</p>
+                <p class="text-xs sm:text-sm font-semibold text-glam-ink">@platonikbeauty</p>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-glam-lilac text-[11px] font-semibold text-glam-violetDark shrink-0">Copy</span>
+            </button>
+
+            <button
+              type="button"
+              data-copy-handle="(510) 697-9067"
+              data-copy-label="Apple Pay ((510) 697-9067)"
+              class="copy-handle-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-glam-mint/50 border border-glam-mintDeep text-left transition cursor-pointer shadow-sm"
+            >
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-glam-teal">Apple Pay</p>
+                <p class="text-xs sm:text-sm font-semibold text-glam-ink">(510) 697-9067</p>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-glam-mint text-[11px] font-semibold text-glam-teal shrink-0">Copy</span>
+            </button>
+
+            <button
+              type="button"
+              data-copy-handle="(510) 697-9067"
+              data-copy-label="Zelle ((510) 697-9067)"
+              class="copy-handle-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white hover:bg-glam-lilac/50 border border-glam-lilacDeep text-left transition cursor-pointer shadow-sm"
+            >
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-glam-violetDark">Zelle</p>
+                <p class="text-xs sm:text-sm font-semibold text-glam-ink">(510) 697-9067</p>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-glam-lilac text-[11px] font-semibold text-glam-violetDark shrink-0">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RSVP Form Container -->
+        <form id="rsvpForm" novalidate class="space-y-6">
+          <!-- Name & Email Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="guestName" class="block text-sm font-semibold text-glam-ink mb-2">
+                Full Name <span class="text-glam-rose">*</span>
+              </label>
+              <input
+                type="text"
+                id="guestName"
+                name="guestName"
+                placeholder="e.g., Maya Lin"
+                required
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-glam-lilacDeep text-glam-ink placeholder:text-glam-muted/60 focus:outline-none focus:border-glam-violet focus:shadow-glow transition"
+              />
+              <p id="nameError" class="hidden mt-1.5 text-xs font-medium text-glam-rose">
+                Please enter your full name so Tassie knows who’s RSVPing.
+              </p>
+            </div>
+
+            <div>
+              <label for="guestEmail" class="block text-sm font-semibold text-glam-ink mb-2">
+                Email Address <span class="text-glam-rose">*</span>
+              </label>
+              <input
+                type="email"
+                id="guestEmail"
+                name="guestEmail"
+                placeholder="e.g., maya@example.com"
+                required
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-glam-lilacDeep text-glam-ink placeholder:text-glam-muted/60 focus:outline-none focus:border-glam-violet focus:shadow-glow transition"
+              />
+              <p id="emailError" class="hidden mt-1.5 text-xs font-medium text-glam-rose">
+                Please enter a valid email address so Tassie can send event updates.
+              </p>
+            </div>
+          </div>
+
+          <!-- Attendance Choice Cards -->
+          <div>
+            <span class="block text-sm font-semibold text-glam-ink mb-2.5">
+              Will You Join Us on Dec 16? <span class="text-glam-rose">*</span>
+            </span>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" role="radiogroup" aria-label="Attendance choice">
+              <!-- Option 1: Yes -->
+              <label class="rsvp-choice-label group relative flex flex-col justify-between p-4 rounded-2xl bg-white border-2 border-glam-lilacDeep hover:border-glam-teal transition cursor-pointer select-none">
+                <input type="radio" name="attendance" value="Yes, I'm in!" class="sr-only rsvp-radio" checked />
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-sm font-bold text-glam-ink">Yes, I’m in!</span>
+                  <span class="w-5 h-5 rounded-full border-2 border-glam-teal flex items-center justify-center choice-dot">
+                    <span class="w-2.5 h-2.5 rounded-full bg-glam-teal choice-dot-inner"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-glam-muted">Count me in at Oakland Pole + Dance!</p>
+              </label>
+
+              <!-- Option 2: Maybe -->
+              <label class="rsvp-choice-label group relative flex flex-col justify-between p-4 rounded-2xl bg-white border-2 border-glam-lilacDeep hover:border-glam-violet transition cursor-pointer select-none">
+                <input type="radio" name="attendance" value="Maybe" class="sr-only rsvp-radio" />
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-sm font-bold text-glam-ink">Maybe</span>
+                  <span class="w-5 h-5 rounded-full border-2 border-glam-violet flex items-center justify-center choice-dot">
+                    <span class="w-2.5 h-2.5 rounded-full bg-glam-violet choice-dot-inner opacity-0"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-glam-muted">Checking my schedule — keep me posted!</p>
+              </label>
+
+              <!-- Option 3: Can't make it -->
+              <label class="rsvp-choice-label group relative flex flex-col justify-between p-4 rounded-2xl bg-white border-2 border-glam-lilacDeep hover:border-glam-rose transition cursor-pointer select-none">
+                <input type="radio" name="attendance" value="Can't make it" class="sr-only rsvp-radio" />
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-sm font-bold text-glam-ink">Can’t make it</span>
+                  <span class="w-5 h-5 rounded-full border-2 border-glam-rose flex items-center justify-center choice-dot">
+                    <span class="w-2.5 h-2.5 rounded-full bg-glam-rose choice-dot-inner opacity-0"></span>
+                  </span>
+                </div>
+                <p class="text-xs text-glam-muted">Sending love — invite me to the next one!</p>
+              </label>
+            </div>
+          </div>
+
+          <!-- Experience Level Selector -->
+          <div>
+            <span class="block text-sm font-semibold text-glam-ink mb-2.5">
+              Pole Dance Experience Level
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Experience level">
+              <label class="exp-choice-label flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-glam-lilacDeep hover:border-glam-violet transition cursor-pointer select-none">
+                <input type="radio" name="experienceLevel" value="First-Timer" class="accent-glam-violet w-4 h-4" checked />
+                <div>
+                  <p class="text-sm font-semibold text-glam-ink">First-Timer</p>
+                  <p class="text-[11px] text-glam-muted">Brand new &amp; excited to try</p>
+                </div>
+              </label>
+
+              <label class="exp-choice-label flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-glam-lilacDeep hover:border-glam-violet transition cursor-pointer select-none">
+                <input type="radio" name="experienceLevel" value="Beginner" class="accent-glam-violet w-4 h-4" />
+                <div>
+                  <p class="text-sm font-semibold text-glam-ink">Beginner</p>
+                  <p class="text-[11px] text-glam-muted">Taken a few classes before</p>
+                </div>
+              </label>
+
+              <label class="exp-choice-label flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-glam-lilacDeep hover:border-glam-violet transition cursor-pointer select-none">
+                <input type="radio" name="experienceLevel" value="Intermediate" class="accent-glam-violet w-4 h-4" />
+                <div>
+                  <p class="text-sm font-semibold text-glam-ink">Intermediate</p>
+                  <p class="text-[11px] text-glam-muted">Comfortable with spins &amp; flow</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Preferred Payment Method Selector ($50 / person) -->
+          <div>
+            <label for="paymentMethodSelect" class="block text-sm font-semibold text-glam-ink mb-2">
+              Preferred Payment Method ($50 per person) <span class="text-glam-rose">*</span>
+            </label>
+            <div class="relative">
+              <select
+                id="paymentMethodSelect"
+                name="paymentMethod"
+                class="w-full appearance-none px-4 py-3.5 pr-10 rounded-2xl bg-white border border-glam-lilacDeep text-sm font-medium text-glam-ink focus:outline-none focus:border-glam-violet focus:shadow-glow transition cursor-pointer"
+              >
+                <option value="Venmo">Venmo — @platonikbeauty ($50)</option>
+                <option value="Apple Pay">Apple Pay — (510) 697-9067 ($50)</option>
+                <option value="Zelle">Zelle — (510) 697-9067 ($50)</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-glam-violet">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Note / Song Request -->
+          <div>
+            <label for="comfortNotes" class="block text-sm font-semibold text-glam-ink mb-2">
+              Song Request or Comfort Note <span class="font-normal text-glam-muted">(Optional)</span>
+            </label>
+            <textarea
+              id="comfortNotes"
+              name="comfortNotes"
+              rows="3"
+              placeholder="Drop a favorite R&B/pop song request for the playlist, or share any comfort notes..."
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-glam-lilacDeep text-glam-ink placeholder:text-glam-muted/60 focus:outline-none focus:border-glam-violet focus:shadow-glow transition resize-y"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-1 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-glam-muted text-center sm:text-left">
+              Hosted by Tassie | Platonik Beauty
+            </p>
+            <button
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-glam-violet to-glam-rose hover:opacity-95 transition shadow-md cursor-pointer"
+            >
+              <span>Confirm My RSVP</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation State Panel (Hidden until submitted) -->
+        <div id="confirmationPanel" class="hidden rounded-3xl bg-gradient-to-br from-glam-lilac/65 via-white to-glam-mint/65 border border-glam-lilacDeep p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-glam-lilacDeep/70">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-glam-mint border border-glam-mintDeep flex items-center justify-center text-glam-teal shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div>
+                <span id="confirmBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-glam-violetDark mb-1">
+                  RSVP Confirmed
+                </span>
+                <h3 id="confirmHeading" class="font-serif text-2xl sm:text-3xl font-semibold text-glam-ink">
+                  You’re on the list!
+                </h3>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="editRsvpBtn"
+              class="self-start sm:self-auto px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-glam-lilac/60 text-glam-ink border border-glam-lilacDeep transition cursor-pointer"
+            >
+              Edit My RSVP
+            </button>
+          </div>
+
+          <p id="confirmMessage" class="text-sm sm:text-base text-glam-ink/90 leading-relaxed"></p>
+
+          <!-- $50 Fee & Payment Reminder Banner on Confirmation -->
+          <div id="confirmPaymentBox" class="rounded-2xl bg-glam-mint/55 border border-glam-mintDeep p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-glam-teal">
+                  Class Fee: $50 Per Person
+                </p>
+                <p id="confirmPaymentNote" class="text-xs sm:text-sm text-glam-ink mt-0.5">
+                  Selected payment method: <strong>Venmo</strong> • Send <strong>$50</strong> using one of the handles below to lock in your spot:
+                </p>
+              </div>
+              <span id="confirmPaymentPill" class="self-start sm:self-center px-3 py-1 rounded-full text-xs font-bold bg-white text-glam-teal border border-glam-mintDeep shrink-0">
+                $50 • Venmo
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <button
+                type="button"
+                data-copy-handle="@platonikbeauty"
+                data-copy-label="Venmo (@platonikbeauty)"
+                class="copy-handle-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white hover:bg-glam-lilac/50 border border-glam-lilacDeep text-left transition cursor-pointer"
+              >
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-glam-violetDark">Venmo</p>
+                  <p class="text-xs font-semibold text-glam-ink">@platonikbeauty</p>
+                </div>
+                <span class="text-[11px] font-semibold text-glam-violetDark underline">Copy</span>
+              </button>
+
+              <button
+                type="button"
+                data-copy-handle="(510) 697-9067"
+                data-copy-label="Apple Pay ((510) 697-9067)"
+                class="copy-handle-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white hover:bg-glam-mint/50 border border-glam-mintDeep text-left transition cursor-pointer"
+              >
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-glam-teal">Apple Pay</p>
+                  <p class="text-xs font-semibold text-glam-ink">(510) 697-9067</p>
+                </div>
+                <span class="text-[11px] font-semibold text-glam-teal underline">Copy</span>
+              </button>
+
+              <button
+                type="button"
+                data-copy-handle="(510) 697-9067"
+                data-copy-label="Zelle ((510) 697-9067)"
+                class="copy-handle-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white hover:bg-glam-lilac/50 border border-glam-lilacDeep text-left transition cursor-pointer"
+              >
+                <div>
+                  <p class="text-[10px] font-bold uppercase text-glam-violetDark">Zelle</p>
+                  <p class="text-xs font-semibold text-glam-ink">(510) 697-9067</p>
+                </div>
+                <span class="text-[11px] font-semibold text-glam-violetDark underline">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Copyable Invite Summary Box -->
+          <div class="rounded-2xl bg-white/95 border border-glam-lilacDeep p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-glam-violetDark">
+                Copyable Invite &amp; RSVP Confirmation
+              </span>
+              <button
+                type="button"
+                id="copySummaryBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-glam-lilac hover:bg-glam-lilacDeep text-glam-ink transition cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5 text-glam-violet" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copySummaryLabel">Copy Confirmation</span>
+              </button>
+            </div>
+
+            <pre id="summaryTextBlock" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-glam-ink bg-glam-bg/90 rounded-xl p-4 border border-glam-lilac leading-relaxed"></pre>
+          </div>
+
+          <!-- Calendar Download & Share Actions -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              id="confirmDownloadIcsBtn"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-glam-ink bg-glam-mint hover:bg-glam-mintDeep/70 border border-glam-mintDeep transition cursor-pointer shadow-sm"
+            >
+              <svg class="w-4 h-4 text-glam-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Add to Calendar (.ics)</span>
+            </button>
+
+            <button
+              type="button"
+              id="confirmCopyLinkBtn"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-glam-ink bg-white hover:bg-glam-lilac/60 border border-glam-lilacDeep transition cursor-pointer shadow-sm"
+            >
+              <svg class="w-4 h-4 text-glam-violet" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+              </svg>
+              <span id="confirmCopyLinkLabel">Copy Invitation Link</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Host Guest List View (Collapsible Drawer for Tassie) -->
+    <section id="hostPanelSection" class="hidden glass-card rounded-3xl p-6 sm:p-8 shadow-soft border border-glam-lilacDeep">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-glam-lilacDeep/70">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-glam-lilac text-glam-violetDark mb-1">
+            Host Dashboard • Tassie
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-glam-ink">
+            VIP Client Social Guest List
+          </h2>
+          <p class="text-xs text-glam-muted mt-0.5">
+            Track RSVPs, emails, experience levels, and $50 payments (Venmo, Apple Pay, Zelle) saved on this browser.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="exportCsvBtn"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-glam-mint hover:bg-glam-mintDeep/70 text-glam-teal border border-glam-mintDeep transition cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Export CSV</span>
+          </button>
+
+          <button
+            type="button"
+            id="copyGuestListBtn"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-glam-lilac/60 text-glam-ink border border-glam-lilacDeep transition cursor-pointer"
+          >
+            <span>Copy Guest List</span>
+          </button>
+
+          <button
+            type="button"
+            id="clearGuestListBtn"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-glam-pink/60 hover:bg-glam-pink text-glam-rose border border-glam-pinkDeep transition cursor-pointer"
+          >
+            <span>Clear List</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Host Payment & Revenue Summary Bar -->
+      <div id="hostSummaryStats" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-white/90 border border-glam-lilacDeep p-3">
+          <p class="text-[11px] font-medium text-glam-muted">Confirmed Guests</p>
+          <p id="hostConfirmedCount" class="text-lg font-bold text-glam-ink">0</p>
+        </div>
+        <div class="rounded-2xl bg-glam-mint/60 border border-glam-mintDeep p-3">
+          <p class="text-[11px] font-medium text-glam-teal">Expected Total ($50 ea)</p>
+          <p id="hostExpectedTotal" class="text-lg font-bold text-glam-teal">$0</p>
+        </div>
+        <div class="rounded-2xl bg-glam-lilac/60 border border-glam-lilacDeep p-3">
+          <p class="text-[11px] font-medium text-glam-violetDark">Collected (Paid)</p>
+          <p id="hostPaidTotal" class="text-lg font-bold text-glam-violetDark">$0</p>
+        </div>
+        <div class="rounded-2xl bg-white/90 border border-glam-lilacDeep p-3">
+          <p class="text-[11px] font-medium text-glam-muted">Payment Split</p>
+          <p id="hostMethodSplit" class="text-xs font-semibold text-glam-ink mt-1">Venmo: 0 • Apple Pay: 0 • Zelle: 0</p>
+        </div>
+      </div>
+
+      <div id="guestListContainer" class="mt-5 space-y-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pb-8 pt-2 space-y-2.5 text-xs text-glam-muted">
+      <p class="font-medium text-glam-ink">
+        Hosted by Tassie | Platonik Beauty
+      </p>
+      <p>
+        Wednesday, December 16, 2026 • <a href="https://www.poleanddancestudios.com/oak-studio" target="_blank" rel="noopener noreferrer" class="underline hover:text-glam-ink">Oakland Pole + Dance</a> • 362 Grand Ave, Oakland, CA 94610
+      </p>
+      <div class="pt-1">
+        <button
+          type="button"
+          id="toggleHostPanelBtn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-glam-muted hover:text-glam-ink bg-white/75 hover:bg-white border border-glam-lilacDeep/70 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-glam-violet" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <span id="toggleHostPanelLabel">Host Guest List View</span>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Non-blocking Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="rounded-2xl bg-glam-ink text-white px-4 py-3 shadow-xl border border-glam-lilacDeep/40 flex items-center gap-3 text-xs sm:text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-glam-mintDeep shrink-0"></span>
+      <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Platonik Beauty VIP Pole & Flow Night Invitation Logic
+     * Venue: Oakland Pole & Dance Studio, Oakland, CA
+     * Hosted by: Tassie | Platonik Beauty
+     */
+    (function () {
+      const STORAGE_KEY = 'platonik_beauty_oakland_rsvp_v1';
+      const GUEST_LIST_KEY = 'platonik_beauty_oakland_guestlist_v1';
+
+      const EVENT_DETAILS = {
+        title: "Tassie's Private Pole Dance Class — VIP Client Social | Platonik Beauty",
+        host: 'Tassie | Platonik Beauty',
+        instructor: 'Amy Bond (PDX CEO of Pole + Dance Studios, Instagram: @Amythepoledancer)',
+        location: 'Oakland Pole + Dance, 362 Grand Ave, Oakland, CA 94610',
+        studioUrl: 'https://www.poleanddancestudios.com/oak-studio',
+        dateLabel: 'Wednesday, December 16, 2026',
+        timeLabel: '3:30 PM – 4:45 PM PST (arrive by 3:15 PM)',
+        feePerPerson: 50,
+        paymentMethodsText: 'Venmo (@platonikbeauty), Apple Pay ((510) 697-9067), or Zelle ((510) 697-9067)',
+        // December 16, 2026 15:30 to 16:45 PST (UTC-8) -> 20261216T233000Z to 20261217T004500Z
+        icsStartUtc: '20261216T233000Z',
+        icsEndUtc: '20261217T004500Z',
+        note: 'VIP Client Social private pole dance class hosted by Tassie | Platonik Beauty and taught personally by Amy Bond, PDX CEO of Pole + Dance Studios (Instagram: @Amythepoledancer / https://www.instagram.com/amythepoledancer/) at Oakland Pole + Dance (362 Grand Ave, Oakland, CA 94610 — next to the UPS Store on Grand Ave, between Perkins St & Staten Ave, steps from Lake Merritt; studio info: https://www.poleanddancestudios.com/oak-studio). Starts at 3:30 PM PST (please arrive by 3:15 PM; knock on the glass door with the studio logo to be let in). Parking: Metered street parking on Grand Ave or residential parking behind the studio via Perkins St or Staten Ave (avoid leaving valuables in cars). Amenities: Open cubbies, water refill stations, yoga mats, and 14ft 45mm stainless steel poles. Class fee: $50 per person via Venmo (@platonikbeauty), Apple Pay ((510) 697-9067), or Zelle ((510) 697-9067). What to Wear: Wear what makes you feel good! Short-shorts + tank, crop top, or sports bra recommended instead of leggings so skin sticks to the pole. Bodysuits, lingerie, microkinis & spicy outfits are welcome (never expected). Heels are optional—however, if worn, the studio requires Pleasers or similar stripper-style platform heels. Bring kneepads and socks if you have them, skip body lotions/oils on class day, and keep intimate areas and nipples covered per studio policy.'
+      };
+
+      const PAYMENT_HANDLES = {
+        Venmo: '@platonikbeauty',
+        'Apple Pay': '(510) 697-9067',
+        Zelle: '(510) 697-9067'
+      };
+
+      // DOM References
+      const rsvpForm = document.getElementById('rsvpForm');
+      const confirmationPanel = document.getElementById('confirmationPanel');
+      const guestNameInput = document.getElementById('guestName');
+      const guestEmailInput = document.getElementById('guestEmail');
+      const paymentMethodSelect = document.getElementById('paymentMethodSelect');
+      const comfortNotesInput = document.getElementById('comfortNotes');
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+
+      const confirmBadge = document.getElementById('confirmBadge');
+      const confirmHeading = document.getElementById('confirmHeading');
+      const confirmMessage = document.getElementById('confirmMessage');
+      const confirmPaymentNote = document.getElementById('confirmPaymentNote');
+      const confirmPaymentPill = document.getElementById('confirmPaymentPill');
+      const summaryTextBlock = document.getElementById('summaryTextBlock');
+
+      const editRsvpBtn = document.getElementById('editRsvpBtn');
+      const copySummaryBtn = document.getElementById('copySummaryBtn');
+      const copySummaryLabel = document.getElementById('copySummaryLabel');
+      const quickCopyInviteBtn = document.getElementById('quickCopyInviteBtn');
+      const quickCopyLabel = document.getElementById('quickCopyLabel');
+      const confirmCopyLinkBtn = document.getElementById('confirmCopyLinkBtn');
+      const confirmCopyLinkLabel = document.getElementById('confirmCopyLinkLabel');
+
+      const heroDownloadIcsBtn = document.getElementById('heroDownloadIcsBtn');
+      const confirmDownloadIcsBtn = document.getElementById('confirmDownloadIcsBtn');
+
+      const countYesEl = document.getElementById('countYes');
+      const countMaybeEl = document.getElementById('countMaybe');
+      const countNoEl = document.getElementById('countNo');
+      const totalRsvpBadge = document.getElementById('totalRsvpBadge');
+
+      // Host Guest List DOM References
+      const toggleHostPanelBtn = document.getElementById('toggleHostPanelBtn');
+      const toggleHostPanelLabel = document.getElementById('toggleHostPanelLabel');
+      const hostPanelSection = document.getElementById('hostPanelSection');
+      const guestListContainer = document.getElementById('guestListContainer');
+      const hostConfirmedCount = document.getElementById('hostConfirmedCount');
+      const hostExpectedTotal = document.getElementById('hostExpectedTotal');
+      const hostPaidTotal = document.getElementById('hostPaidTotal');
+      const hostMethodSplit = document.getElementById('hostMethodSplit');
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      const copyGuestListBtn = document.getElementById('copyGuestListBtn');
+      const clearGuestListBtn = document.getElementById('clearGuestListBtn');
+
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+
+      let toastTimer = null;
+
+      /**
+       * Displays a non-blocking toast message in the corner of the screen.
+       */
+      function showToast(message) {
+        try {
+          toastMessage.textContent = message;
+          toastBanner.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+          toastBanner.classList.add('translate-y-0', 'opacity-100');
+
+          if (toastTimer) {
+            clearTimeout(toastTimer);
+          }
+          toastTimer = setTimeout(() => {
+            toastBanner.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toastBanner.classList.remove('translate-y-0', 'opacity-100');
+          }, 2800);
+        } catch (err) {
+          console.error('Toast display error:', err);
+        }
+      }
+
+      /**
+       * Updates visual active states on custom attendance radio cards.
+       */
+      function syncAttendanceCardStyles() {
+        try {
+          const radios = document.querySelectorAll('.rsvp-radio');
+          radios.forEach((radio) => {
+            const label = radio.closest('.rsvp-choice-label');
+            const dotInner = label ? label.querySelector('.choice-dot-inner') : null;
+            if (!label) return;
+
+            label.classList.remove(
+              'border-glam-teal', 'bg-glam-mint/35',
+              'border-glam-violet', 'bg-glam-lilac/40',
+              'border-glam-rose', 'bg-glam-pink/40'
+            );
+            if (dotInner) {
+              dotInner.classList.add('opacity-0');
+            }
+
+            if (radio.checked) {
+              if (dotInner) {
+                dotInner.classList.remove('opacity-0');
+              }
+              if (radio.value === "Yes, I'm in!") {
+                label.classList.add('border-glam-teal', 'bg-glam-mint/35');
+              } else if (radio.value === 'Maybe') {
+                label.classList.add('border-glam-violet', 'bg-glam-lilac/40');
+              } else {
+                label.classList.add('border-glam-rose', 'bg-glam-pink/40');
+              }
+            }
+          });
+        } catch (err) {
+          console.error('Error syncing attendance cards:', err);
+        }
+      }
+
+      /**
+       * Guest list persistence helpers.
+       */
+      function getGuestList() {
+        try {
+          const raw = localStorage.getItem(GUEST_LIST_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveGuestList(list) {
+        try {
+          localStorage.setItem(GUEST_LIST_KEY, JSON.stringify(list));
+        } catch (err) {
+          console.error('Could not save guest list:', err);
+        }
+      }
+
+      function upsertGuestRecord(rsvpData) {
+        const list = getGuestList();
+        const existingIndex = list.findIndex((item) => item.id === rsvpData.id);
+        if (existingIndex >= 0) {
+          // Preserve existing Paid/Pending status if guest edits their RSVP
+          rsvpData.paymentStatus = list[existingIndex].paymentStatus || 'Pending';
+          list[existingIndex] = rsvpData;
+        } else {
+          rsvpData.paymentStatus = rsvpData.paymentStatus || 'Pending';
+          list.unshift(rsvpData);
+        }
+        saveGuestList(list);
+        renderCountsAndGuestList();
+      }
+
+      /**
+       * Renders live response counts, payment totals, and the Host Guest List View.
+       */
+      function renderCountsAndGuestList() {
+        const list = getGuestList();
+        let yes = 0;
+        let maybe = 0;
+        let no = 0;
+        let paidCount = 0;
+        let venmoCount = 0;
+        let applePayCount = 0;
+        let zelleCount = 0;
+
+        list.forEach((entry) => {
+          const normalizedMethod = entry.paymentMethod === 'Cash' ? 'Apple Pay' : (entry.paymentMethod || 'Venmo');
+          if (entry.attendance === "Yes, I'm in!") {
+            yes += 1;
+            if (normalizedMethod === 'Venmo') venmoCount += 1;
+            else if (normalizedMethod === 'Apple Pay') applePayCount += 1;
+            else if (normalizedMethod === 'Zelle') zelleCount += 1;
+          } else if (entry.attendance === 'Maybe') {
+            maybe += 1;
+          } else if (entry.attendance === "Can't make it") {
+            no += 1;
+          }
+
+          if (entry.paymentStatus === 'Paid') {
+            paidCount += 1;
+          }
+        });
+
+        countYesEl.textContent = String(yes);
+        countMaybeEl.textContent = String(maybe);
+        countNoEl.textContent = String(no);
+        const total = list.length;
+        totalRsvpBadge.textContent = total === 1 ? '1 RSVP logged' : `${total} RSVPs logged`;
+
+        // Update Host Revenue & Payment Split Metrics
+        if (hostConfirmedCount) hostConfirmedCount.textContent = String(yes);
+        if (hostExpectedTotal) hostExpectedTotal.textContent = `$${yes * EVENT_DETAILS.feePerPerson}`;
+        if (hostPaidTotal) hostPaidTotal.textContent = `$${paidCount * EVENT_DETAILS.feePerPerson} (${paidCount})`;
+        if (hostMethodSplit) hostMethodSplit.textContent = `Venmo: ${venmoCount} • Apple Pay: ${applePayCount} • Zelle: ${zelleCount}`;
+
+        // Render Host Guest List View cards
+        guestListContainer.innerHTML = '';
+        if (list.length === 0) {
+          guestListContainer.innerHTML = `
+            <div class="rounded-2xl bg-glam-bg/80 border border-glam-lilac p-6 text-center text-sm text-glam-muted">
+              No RSVPs logged on this device yet. Submit an RSVP above or share the invitation link with your clients!
+            </div>
+          `;
+          return;
+        }
+
+        list.forEach((guest) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-2xl bg-white/95 border border-glam-lilacDeep/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          let statusClasses = 'bg-glam-mint text-glam-teal border-glam-mintDeep';
+          if (guest.attendance === 'Maybe') {
+            statusClasses = 'bg-glam-lilac text-glam-violetDark border-glam-lilacDeep';
+          } else if (guest.attendance === "Can't make it") {
+            statusClasses = 'bg-glam-pink text-glam-rose border-glam-pinkDeep';
+          }
+
+          const infoDiv = document.createElement('div');
+          infoDiv.className = 'space-y-1';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex flex-wrap items-center gap-2';
+
+          const nameEl = document.createElement('span');
+          nameEl.className = 'font-semibold text-sm text-glam-ink';
+          nameEl.textContent = guest.name;
+
+          const statusPill = document.createElement('span');
+          statusPill.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusClasses}`;
+          statusPill.textContent = guest.attendance;
+
+          const levelPill = document.createElement('span');
+          levelPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-glam-bg text-glam-muted border border-glam-lilacDeep';
+          levelPill.textContent = guest.experienceLevel || 'First-Timer';
+
+          const displayMethod = guest.paymentMethod === 'Cash' ? 'Apple Pay' : (guest.paymentMethod || 'Venmo');
+          const payMethodPill = document.createElement('span');
+          payMethodPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-glam-lilac/60 text-glam-violetDark border border-glam-lilacDeep';
+          payMethodPill.textContent = `$50 • ${displayMethod}`;
+
+          topRow.appendChild(nameEl);
+          topRow.appendChild(statusPill);
+          topRow.appendChild(levelPill);
+          topRow.appendChild(payMethodPill);
+
+          const emailVal = guest.email || guest.contact || '';
+          const emailEl = document.createElement('p');
+          emailEl.className = 'text-xs text-glam-muted';
+          emailEl.textContent = `Email: ${emailVal}`;
+
+          infoDiv.appendChild(topRow);
+          infoDiv.appendChild(emailEl);
+
+          if (guest.notes && guest.notes.trim()) {
+            const notesEl = document.createElement('p');
+            notesEl.className = 'text-xs text-glam-ink/85 italic';
+            notesEl.textContent = `"${guest.notes.trim()}"`;
+            infoDiv.appendChild(notesEl);
+          }
+
+          const actionsWrap = document.createElement('div');
+          actionsWrap.className = 'flex items-center gap-2 self-start sm:self-center';
+
+          const isPaid = guest.paymentStatus === 'Paid';
+          const payToggleBtn = document.createElement('button');
+          payToggleBtn.type = 'button';
+          payToggleBtn.className = isPaid
+            ? 'px-3 py-1.5 rounded-xl text-[11px] font-bold bg-glam-mint text-glam-teal border border-glam-mintDeep transition cursor-pointer'
+            : 'px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-glam-bg hover:bg-glam-lilac/50 text-glam-muted border border-glam-lilacDeep transition cursor-pointer';
+          payToggleBtn.textContent = isPaid ? '✓ Paid ($50)' : 'Pending ($50)';
+          payToggleBtn.title = 'Click to toggle Paid / Pending status';
+          payToggleBtn.addEventListener('click', () => {
+            const updated = getGuestList().map((item) => {
+              if (item.id === guest.id) {
+                return {
+                  ...item,
+                  paymentStatus: item.paymentStatus === 'Paid' ? 'Pending' : 'Paid'
+                };
+              }
+              return item;
+            });
+            saveGuestList(updated);
+            renderCountsAndGuestList();
+            showToast(`Marked ${guest.name} as ${isPaid ? 'Pending' : 'Paid ($50)'}.`);
+          });
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'px-3 py-1.5 rounded-xl text-[11px] font-semibold text-glam-rose hover:bg-glam-pink/50 border border-glam-pinkDeep transition cursor-pointer';
+          removeBtn.textContent = 'Remove';
+          removeBtn.addEventListener('click', () => {
+            const updated = getGuestList().filter((item) => item.id !== guest.id);
+            saveGuestList(updated);
+            renderCountsAndGuestList();
+            showToast(`Removed ${guest.name} from guest list.`);
+          });
+
+          actionsWrap.appendChild(payToggleBtn);
+          actionsWrap.appendChild(removeBtn);
+
+          card.appendChild(infoDiv);
+          card.appendChild(actionsWrap);
+          guestListContainer.appendChild(card);
+        });
+      }
+
+      /**
+       * Builds a neat, copyable invite + RSVP summary string.
+       */
+      function buildInviteSummary(rsvpData) {
+        const shareUrl = window.location.href;
+        const lines = [
+          `✨ Tassie’s Private Pole Dance Class — VIP Client Social | Platonik Beauty ✨`,
+          `Private Instructor: Amy Bond — PDX CEO of Pole + Dance Studios (IG: @Amythepoledancer • https://www.instagram.com/amythepoledancer/)`,
+          `Venue: Oakland Pole + Dance — 362 Grand Ave, Oakland, CA 94610 (next to the UPS Store, near Lake Merritt)`,
+          `Studio Website: https://www.poleanddancestudios.com/oak-studio`,
+          `Date & Time: ${EVENT_DETAILS.dateLabel} • ${EVENT_DETAILS.timeLabel}`,
+          `Arrival & Parking: Knock on the glass front door with the studio logo to be let in. Metered parking on Grand Ave or residential street parking via Perkins St / Staten Ave (don't leave valuables in cars).`,
+          `Class Fee: $50 per person`,
+          `• Venmo: @platonikbeauty`,
+          `• Apple Pay: (510) 697-9067`,
+          `• Zelle: (510) 697-9067`,
+          `What to Wear: Wear what makes you feel good! Short-shorts + tank, crop top, or sports bra recommended instead of leggings for skin-to-pole grip. Bodysuits, lingerie, microkinis & spicy outfits are welcome (never expected). Heels are optional—however, if worn, the studio requires Pleasers or similar stripper-style platform heels. Bring kneepads & socks if you have them, skip body lotion/oils on class day, and keep intimate areas & nipples covered per studio policy.`,
+          `Invitation Link: ${shareUrl}`
+        ];
+
+        if (rsvpData) {
+          const method = rsvpData.paymentMethod || 'Venmo';
+          const handle = PAYMENT_HANDLES[method] || '@platonikbeauty';
+          lines.push('');
+          lines.push(`--- My RSVP Details ---`);
+          lines.push(`Guest: ${rsvpData.name} (${rsvpData.email || rsvpData.contact || ''})`);
+          lines.push(`Status: ${rsvpData.attendance}`);
+          lines.push(`Experience Level: ${rsvpData.experienceLevel}`);
+          lines.push(`Preferred Payment ($50): ${method} (${handle})`);
+          if (rsvpData.notes && rsvpData.notes.trim()) {
+            lines.push(`Note / Song Request: ${rsvpData.notes.trim()}`);
+          }
+        }
+
+        return lines.join('\n');
+      }
+
+      /**
+       * Copies text to clipboard using document.execCommand('copy') fallback for iframe safety.
+       */
+      function copyTextToClipboard(text, successMsg = 'Copied to clipboard!') {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.top = '-9999px';
+          tempArea.style.left = '-9999px';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          tempArea.setSelectionRange(0, tempArea.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(tempArea);
+
+          if (ok) {
+            showToast(successMsg);
+            return true;
+          }
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+        showToast('Press Ctrl+C / Cmd+C to copy.');
+        return false;
+      }
+
+      /**
+       * Generates and downloads a valid .ics calendar invite file.
+       */
+      function downloadCalendarIcs(rsvpData) {
+        try {
+          const escapeIcsText = (str) =>
+            String(str || '')
+              .replace(/\\/g, '\\\\')
+              .replace(/;/g, '\\;')
+              .replace(/,/g, '\\,')
+              .replace(/\n/g, '\\n');
+
+          const uid = `platonik-beauty-oakland-${Date.now()}@platonikbeauty.local`;
+          const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+          const descriptionParts = [EVENT_DETAILS.note];
+          if (rsvpData) {
+            const method = rsvpData.paymentMethod || 'Venmo';
+            const handle = PAYMENT_HANDLES[method] || '@platonikbeauty';
+            descriptionParts.push(`Guest: ${rsvpData.name} (${rsvpData.attendance})`);
+            descriptionParts.push(`Payment Method ($50): ${method} (${handle})`);
+          }
+
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Platonik Beauty//VIP Client Social//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            `UID:${uid}`,
+            `DTSTAMP:${nowStamp}`,
+            `DTSTART:${EVENT_DETAILS.icsStartUtc}`,
+            `DTEND:${EVENT_DETAILS.icsEndUtc}`,
+            `SUMMARY:${escapeIcsText(EVENT_DETAILS.title)}`,
+            `ORGANIZER;CN=${escapeIcsText(EVENT_DETAILS.host)}:mailto:vip@platonikbeauty.local`,
+            `LOCATION:${escapeIcsText(EVENT_DETAILS.location)}`,
+            `DESCRIPTION:${escapeIcsText(descriptionParts.join(' | '))}`,
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'Tassies-Pole-Dance-Class-Dec16.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Calendar invite (.ics) downloaded!');
+        } catch (err) {
+          console.error('ICS download error:', err);
+          showToast('Could not generate calendar file.');
+        }
+      }
+
+      /**
+       * Renders the confirmation card with personalized copy, $50 payment details, and summary.
+       */
+      function renderConfirmationState(rsvpData) {
+        if (!rsvpData) return;
+
+        rsvpForm.classList.add('hidden');
+        confirmationPanel.classList.remove('hidden');
+
+        const payMethod = rsvpData.paymentMethod === 'Cash' ? 'Apple Pay' : (rsvpData.paymentMethod || 'Venmo');
+        const payHandle = PAYMENT_HANDLES[payMethod] || '@platonikbeauty';
+        if (confirmPaymentPill) {
+          confirmPaymentPill.textContent = `$50 • ${payMethod}`;
+        }
+        if (confirmPaymentNote) {
+          confirmPaymentNote.innerHTML = `Selected payment method: <strong>${payMethod} (${payHandle})</strong> • Tap any handle below to copy and send <strong>$50</strong> to lock in your spot:`;
+        }
+
+        if (rsvpData.attendance === "Yes, I'm in!") {
+          confirmBadge.textContent = 'RSVP Confirmed • See You at 3:30 PM!';
+          confirmHeading.textContent = `You’re on the list, ${rsvpData.name}!`;
+          confirmMessage.textContent = `Tassie can’t wait to dance alongside you at our VIP Client Social on Wednesday, December 16, 2026 at 3:30 PM (please arrive by 3:15 PM) at Oakland Pole + Dance (362 Grand Ave, Oakland, CA 94610 — knock on the glass door next to the UPS Store). Save the date to your calendar below!`;
+        } else if (rsvpData.attendance === 'Maybe') {
+          confirmBadge.textContent = 'Tentative RSVP Saved';
+          confirmHeading.textContent = `Got it, ${rsvpData.name} — we’ll keep you posted!`;
+          confirmMessage.textContent = `You’re marked as a Maybe for our VIP Client Social on Wednesday, December 16, 2026 at 3:30 PM at Oakland Pole + Dance (362 Grand Ave, Oakland). You can update your RSVP anytime once your schedule firms up.`;
+        } else {
+          confirmBadge.textContent = 'Response Sent';
+          confirmHeading.textContent = `We’ll miss you, ${rsvpData.name}!`;
+          confirmMessage.textContent = `Thank you for letting Tassie know! We’ll make sure you’re on the VIP invite list for the next Platonik Beauty social.`;
+        }
+
+        summaryTextBlock.textContent = buildInviteSummary(rsvpData);
+      }
+
+      /**
+       * Form submission handler with validation and localStorage persistence.
+       */
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameVal = guestNameInput.value.trim();
+        const emailVal = guestEmailInput.value.trim();
+        const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+        let hasError = false;
+
+        if (!nameVal) {
+          nameError.classList.remove('hidden');
+          hasError = true;
+        } else {
+          nameError.classList.add('hidden');
+        }
+
+        if (!emailVal || !isValidEmail) {
+          emailError.classList.remove('hidden');
+          hasError = true;
+        } else {
+          emailError.classList.add('hidden');
+        }
+
+        if (hasError) {
+          showToast('Please enter your full name and a valid email address.');
+          return;
+        }
+
+        const attendanceRadio = document.querySelector('input[name="attendance"]:checked');
+        const expRadio = document.querySelector('input[name="experienceLevel"]:checked');
+
+        let existingId = null;
+        try {
+          const prev = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (prev && prev.id) existingId = prev.id;
+        } catch (err) {
+          existingId = null;
+        }
+
+        const rsvpData = {
+          id: existingId || `rsvp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          name: nameVal,
+          email: emailVal,
+          attendance: attendanceRadio ? attendanceRadio.value : "Yes, I'm in!",
+          experienceLevel: expRadio ? expRadio.value : 'First-Timer',
+          paymentMethod: paymentMethodSelect ? paymentMethodSelect.value : 'Venmo',
+          notes: comfortNotesInput.value.trim(),
+          updatedAt: new Date().toISOString()
+        };
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(rsvpData));
+        } catch (err) {
+          console.error('Could not save RSVP to localStorage:', err);
+        }
+
+        upsertGuestRecord(rsvpData);
+        renderConfirmationState(rsvpData);
+        showToast('Your RSVP for Dec 16 has been saved!');
+      });
+
+      // Edit RSVP button restores form with saved values
+      editRsvpBtn.addEventListener('click', () => {
+        confirmationPanel.classList.add('hidden');
+        rsvpForm.classList.remove('hidden');
+        syncAttendanceCardStyles();
+      });
+
+      // Attendance radio change styling
+      document.querySelectorAll('.rsvp-radio').forEach((radio) => {
+        radio.addEventListener('change', syncAttendanceCardStyles);
+      });
+
+      // One-tap Copy Payment Handle Buttons
+      document.querySelectorAll('.copy-handle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const handleText = btn.getAttribute('data-copy-handle');
+          const labelText = btn.getAttribute('data-copy-label') || handleText;
+          if (handleText) {
+            copyTextToClipboard(handleText, `Copied ${labelText}!`);
+          }
+        });
+      });
+
+      // Copy & Calendar Button Listeners
+      quickCopyInviteBtn.addEventListener('click', () => {
+        if (copyTextToClipboard(window.location.href, 'Invitation link copied!')) {
+          quickCopyLabel.textContent = 'Link Copied!';
+          setTimeout(() => { quickCopyLabel.textContent = 'Copy Invitation Link'; }, 2200);
+        }
+      });
+
+      confirmCopyLinkBtn.addEventListener('click', () => {
+        if (copyTextToClipboard(window.location.href, 'Invitation link copied!')) {
+          confirmCopyLinkLabel.textContent = 'Link Copied!';
+          setTimeout(() => { confirmCopyLinkLabel.textContent = 'Copy Invitation Link'; }, 2200);
+        }
+      });
+
+      copySummaryBtn.addEventListener('click', () => {
+        if (copyTextToClipboard(summaryTextBlock.textContent, 'RSVP confirmation copied!')) {
+          copySummaryLabel.textContent = 'Copied!';
+          setTimeout(() => { copySummaryLabel.textContent = 'Copy Confirmation'; }, 2200);
+        }
+      });
+
+      heroDownloadIcsBtn.addEventListener('click', () => {
+        let current = null;
+        try { current = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) {}
+        downloadCalendarIcs(current);
+      });
+
+      confirmDownloadIcsBtn.addEventListener('click', () => {
+        let current = null;
+        try { current = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) {}
+        downloadCalendarIcs(current);
+      });
+
+      // Host Guest List Panel Toggle & Export Controls
+      toggleHostPanelBtn.addEventListener('click', () => {
+        const isHidden = hostPanelSection.classList.contains('hidden');
+        if (isHidden) {
+          hostPanelSection.classList.remove('hidden');
+          toggleHostPanelLabel.textContent = 'Hide Host Guest List';
+          hostPanelSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          hostPanelSection.classList.add('hidden');
+          toggleHostPanelLabel.textContent = 'Host Guest List View';
+        }
+      });
+
+      exportCsvBtn.addEventListener('click', () => {
+        const list = getGuestList();
+        if (list.length === 0) {
+          showToast('No RSVPs to export yet.');
+          return;
+        }
+        const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+        const headers = ['Name', 'Email', 'Attendance', 'Experience Level', 'Fee', 'Payment Method', 'Payment Status', 'Notes', 'Updated At'];
+        const rows = list.map((g) => [
+          escapeCsv(g.name),
+          escapeCsv(g.email || g.contact || ''),
+          escapeCsv(g.attendance),
+          escapeCsv(g.experienceLevel),
+          escapeCsv('$50'),
+          escapeCsv(g.paymentMethod === 'Cash' ? 'Apple Pay' : (g.paymentMethod || 'Venmo')),
+          escapeCsv(g.paymentStatus || 'Pending'),
+          escapeCsv(g.notes || ''),
+          escapeCsv(g.updatedAt || '')
+        ].join(','));
+
+        const csvContent = [headers.join(','), ...rows].join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Tassies-Pole-Dance-Guest-List-Dec16.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Guest list CSV exported!');
+      });
+
+      copyGuestListBtn.addEventListener('click', () => {
+        const list = getGuestList();
+        if (list.length === 0) {
+          showToast('No RSVPs to copy yet.');
+          return;
+        }
+        const formatted = list.map((g, idx) => {
+          const method = g.paymentMethod === 'Cash' ? 'Apple Pay' : (g.paymentMethod || 'Venmo');
+          return `${idx + 1}. ${g.name} (${g.email || g.contact || ''}) — ${g.attendance} | Level: ${g.experienceLevel} | $50 via ${method} [${g.paymentStatus || 'Pending'}]${g.notes ? ` | Note: ${g.notes}` : ''}`;
+        }).join('\n');
+        copyTextToClipboard(`Tassie’s Private Pole Dance Class — VIP Client Social | Platonik Beauty (Wed, Dec 16, 2026 @ 3:30 PM • Oakland Pole + Dance, 362 Grand Ave, Oakland • $50/person)\n\n${formatted}`);
+      });
+
+      clearGuestListBtn.addEventListener('click', () => {
+        saveGuestList([]);
+        renderCountsAndGuestList();
+        showToast('Local guest list cleared.');
+      });
+
+      // Hydrate saved state on page load
+      (function init() {
+        syncAttendanceCardStyles();
+        renderCountsAndGuestList();
+
+        try {
+          const savedRaw = localStorage.getItem(STORAGE_KEY);
+          if (savedRaw) {
+            const saved = JSON.parse(savedRaw);
+            if (saved && saved.name) {
+              guestNameInput.value = saved.name || '';
+              guestEmailInput.value = saved.email || saved.contact || '';
+              comfortNotesInput.value = saved.notes || '';
+
+              if (saved.attendance) {
+                const attRadio = document.querySelector(`input[name="attendance"][value="${saved.attendance.replace(/"/g, '\\"')}"]`);
+                if (attRadio) attRadio.checked = true;
+              }
+              if (saved.experienceLevel) {
+                const expRadio = document.querySelector(`input[name="experienceLevel"][value="${saved.experienceLevel}"]`);
+                if (expRadio) expRadio.checked = true;
+              }
+              if (saved.paymentMethod && paymentMethodSelect) {
+                const hydratedMethod = saved.paymentMethod === 'Cash' ? 'Apple Pay' : saved.paymentMethod;
+                paymentMethodSelect.value = hydratedMethod;
+              }
+
+              syncAttendanceCardStyles();
+              renderConfirmationState(saved);
+            }
+          }
+        } catch (err) {
+          console.error('Error hydrating saved RSVP:', err);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
