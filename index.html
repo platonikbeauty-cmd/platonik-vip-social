@@ -628,11 +628,16 @@
             </p>
             <button
               type="submit"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-glam-violet to-glam-rose hover:opacity-95 transition shadow-md cursor-pointer"
+              id="submitRsvpBtn"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-glam-violet to-glam-rose hover:opacity-95 transition shadow-md cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              <span>Confirm My RSVP</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <span id="submitRsvpBtnLabel">Reserve My Spot ($50)</span>
+              <svg id="submitRsvpBtnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <svg id="submitRsvpSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
               </svg>
             </button>
           </div>
@@ -840,6 +845,42 @@
         </div>
       </div>
 
+      <!-- Email Notification Setup Bar (Web3Forms for GitHub Pages) -->
+      <div class="mt-4 rounded-2xl bg-gradient-to-r from-glam-lilac/60 via-white to-glam-mint/60 border border-glam-lilacDeep p-4 space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-glam-violetDark">
+                Email Notification Setup (GitHub Pages)
+              </span>
+              <span id="web3formsStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-glam-mint text-glam-teal border border-glam-mintDeep">
+                Email Alerts Connected (Web3Forms Active)
+              </span>
+            </div>
+            <p class="text-xs text-glam-muted mt-0.5">
+              Your Web3Forms key is built into this invitation! Every client RSVP submitted on your live GitHub Pages link will automatically email you and save to this device’s guest list.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <input
+            type="text"
+            id="web3formsKeyInput"
+            value="a5be6680-2cd7-4ee2-94f5-423a23a1032b"
+            placeholder="Web3Forms Access Key"
+            class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-glam-lilacDeep text-xs text-glam-ink placeholder:text-glam-muted/60 focus:outline-none focus:border-glam-violet"
+          />
+          <button
+            type="button"
+            id="saveWeb3formsKeyBtn"
+            class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-glam-violet hover:bg-glam-violetDark transition cursor-pointer shrink-0"
+          >
+            Update Key Locally
+          </button>
+        </div>
+      </div>
+
       <div id="guestListContainer" class="mt-5 space-y-3">
         <!-- Populated dynamically via JS -->
       </div>
@@ -886,712 +927,30 @@
      * Platonik Beauty VIP Pole & Flow Night Invitation Logic
      * Venue: Oakland Pole & Dance Studio, Oakland, CA
      * Hosted by: Tassie | Platonik Beauty
+     *
+     * GITHUB PAGES EMAIL NOTIFICATIONS (100% Free via Web3Forms):
+     * 1. Go to https://web3forms.com and enter your email to receive a free Access Key.
+     * 2. Paste your key below in place of 'YOUR_WEB3FORMS_ACCESS_KEY_HERE' before uploading to GitHub Pages.
      */
     (function () {
+      const WEB3FORMS_ACCESS_KEY = 'a5be6680-2cd7-4ee2-94f5-423a23a1032b';
+      const WEB3FORMS_KEY_STORAGE = 'platonik_beauty_web3forms_key_v1';
       const STORAGE_KEY = 'platonik_beauty_oakland_rsvp_v1';
       const GUEST_LIST_KEY = 'platonik_beauty_oakland_guestlist_v1';
-
-      const EVENT_DETAILS = {
-        title: "Tassie's Private Pole Dance Class — VIP Client Social | Platonik Beauty",
-        host: 'Tassie | Platonik Beauty',
-        instructor: 'Amy Bond (PDX CEO of Pole + Dance Studios, Instagram: @Amythepoledancer)',
-        location: 'Oakland Pole + Dance, 362 Grand Ave, Oakland, CA 94610',
-        studioUrl: 'https://www.poleanddancestudios.com/oak-studio',
-        dateLabel: 'Wednesday, December 16, 2026',
-        timeLabel: '3:30 PM – 4:45 PM PST (arrive by 3:15 PM)',
-        feePerPerson: 50,
-        paymentMethodsText: 'Venmo (@platonikbeauty), Apple Pay ((510) 697-9067), or Zelle ((510) 697-9067)',
-        // December 16, 2026 15:30 to 16:45 PST (UTC-8) -> 20261216T233000Z to 20261217T004500Z
-        icsStartUtc: '20261216T233000Z',
-        icsEndUtc: '20261217T004500Z',
-        note: 'VIP Client Social private pole dance class hosted by Tassie | Platonik Beauty and taught personally by Amy Bond, PDX CEO of Pole + Dance Studios (Instagram: @Amythepoledancer / https://www.instagram.com/amythepoledancer/) at Oakland Pole + Dance (362 Grand Ave, Oakland, CA 94610 — next to the UPS Store on Grand Ave, between Perkins St & Staten Ave, steps from Lake Merritt; studio info: https://www.poleanddancestudios.com/oak-studio). Starts at 3:30 PM PST (please arrive by 3:15 PM; knock on the glass door with the studio logo to be let in). Parking: Metered street parking on Grand Ave or residential parking behind the studio via Perkins St or Staten Ave (avoid leaving valuables in cars). Amenities: Open cubbies, water refill stations, yoga mats, and 14ft 45mm stainless steel poles. Class fee: $50 per person via Venmo (@platonikbeauty), Apple Pay ((510) 697-9067), or Zelle ((510) 697-9067). What to Wear: Wear what makes you feel good! Short-shorts + tank, crop top, or sports bra recommended instead of leggings so skin sticks to the pole. Bodysuits, lingerie, microkinis & spicy outfits are welcome (never expected). Heels are optional—however, if worn, the studio requires Pleasers or similar stripper-style platform heels. Bring kneepads and socks if you have them, skip body lotions/oils on class day, and keep intimate areas and nipples covered per studio policy.'
-      };
-
-      const PAYMENT_HANDLES = {
-        Venmo: '@platonikbeauty',
-        'Apple Pay': '(510) 697-9067',
-        Zelle: '(510) 697-9067'
-      };
-
-      // DOM References
-      const rsvpForm = document.getElementById('rsvpForm');
-      const confirmationPanel = document.getElementById('confirmationPanel');
-      const guestNameInput = document.getElementById('guestName');
-      const guestEmailInput = document.getElementById('guestEmail');
-      const paymentMethodSelect = document.getElementById('paymentMethodSelect');
-      const comfortNotesInput = document.getElementById('comfortNotes');
-      const nameError = document.getElementById('nameError');
-      const emailError = document.getElementById('emailError');
-
-      const confirmBadge = document.getElementById('confirmBadge');
-      const confirmHeading = document.getElementById('confirmHeading');
-      const confirmMessage = document.getElementById('confirmMessage');
-      const confirmPaymentNote = document.getElementById('confirmPaymentNote');
-      const confirmPaymentPill = document.getElementById('confirmPaymentPill');
-      const summaryTextBlock = document.getElementById('summaryTextBlock');
-
-      const editRsvpBtn = document.getElementById('editRsvpBtn');
-      const copySummaryBtn = document.getElementById('copySummaryBtn');
-      const copySummaryLabel = document.getElementById('copySummaryLabel');
-      const quickCopyInviteBtn = document.getElementById('quickCopyInviteBtn');
-      const quickCopyLabel = document.getElementById('quickCopyLabel');
-      const confirmCopyLinkBtn = document.getElementById('confirmCopyLinkBtn');
-      const confirmCopyLinkLabel = document.getElementById('confirmCopyLinkLabel');
-
-      const heroDownloadIcsBtn = document.getElementById('heroDownloadIcsBtn');
-      const confirmDownloadIcsBtn = document.getElementById('confirmDownloadIcsBtn');
-
-      const countYesEl = document.getElementById('countYes');
-      const countMaybeEl = document.getElementById('countMaybe');
-      const countNoEl = document.getElementById('countNo');
-      const totalRsvpBadge = document.getElementById('totalRsvpBadge');
-
-      // Host Guest List DOM References
-      const toggleHostPanelBtn = document.getElementById('toggleHostPanelBtn');
-      const toggleHostPanelLabel = document.getElementById('toggleHostPanelLabel');
-      const hostPanelSection = document.getElementById('hostPanelSection');
-      const guestListContainer = document.getElementById('guestListContainer');
-      const hostConfirmedCount = document.getElementById('hostConfirmedCount');
-      const hostExpectedTotal = document.getElementById('hostExpectedTotal');
-      const hostPaidTotal = document.getElementById('hostPaidTotal');
-      const hostMethodSplit = document.getElementById('hostMethodSplit');
-      const exportCsvBtn = document.getElementById('exportCsvBtn');
-      const copyGuestListBtn = document.getElementById('copyGuestListBtn');
-      const clearGuestListBtn = document.getElementById('clearGuestListBtn');
-
-      const toastBanner = document.getElementById('toastBanner');
-      const toastMessage = document.getElementById('toastMessage');
-
-      let toastTimer = null;
-
+// ... existing code ... -->
       /**
-       * Displays a non-blocking toast message in the corner of the screen.
+       * Updates the Web3Forms configuration badge inside the Host Guest List View.
        */
-      function showToast(message) {
-        try {
-          toastMessage.textContent = message;
-          toastBanner.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-          toastBanner.classList.add('translate-y-0', 'opacity-100');
-
-          if (toastTimer) {
-            clearTimeout(toastTimer);
-          }
-          toastTimer = setTimeout(() => {
-            toastBanner.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-            toastBanner.classList.remove('translate-y-0', 'opacity-100');
-          }, 2800);
-        } catch (err) {
-          console.error('Toast display error:', err);
-        }
-      }
-
-      /**
-       * Updates visual active states on custom attendance radio cards.
-       */
-      function syncAttendanceCardStyles() {
-        try {
-          const radios = document.querySelectorAll('.rsvp-radio');
-          radios.forEach((radio) => {
-            const label = radio.closest('.rsvp-choice-label');
-            const dotInner = label ? label.querySelector('.choice-dot-inner') : null;
-            if (!label) return;
-
-            label.classList.remove(
-              'border-glam-teal', 'bg-glam-mint/35',
-              'border-glam-violet', 'bg-glam-lilac/40',
-              'border-glam-rose', 'bg-glam-pink/40'
-            );
-            if (dotInner) {
-              dotInner.classList.add('opacity-0');
-            }
-
-            if (radio.checked) {
-              if (dotInner) {
-                dotInner.classList.remove('opacity-0');
-              }
-              if (radio.value === "Yes, I'm in!") {
-                label.classList.add('border-glam-teal', 'bg-glam-mint/35');
-              } else if (radio.value === 'Maybe') {
-                label.classList.add('border-glam-violet', 'bg-glam-lilac/40');
-              } else {
-                label.classList.add('border-glam-rose', 'bg-glam-pink/40');
-              }
-            }
-          });
-        } catch (err) {
-          console.error('Error syncing attendance cards:', err);
-        }
-      }
-
-      /**
-       * Guest list persistence helpers.
-       */
-      function getGuestList() {
-        try {
-          const raw = localStorage.getItem(GUEST_LIST_KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (err) {
-          return [];
-        }
-      }
-
-      function saveGuestList(list) {
-        try {
-          localStorage.setItem(GUEST_LIST_KEY, JSON.stringify(list));
-        } catch (err) {
-          console.error('Could not save guest list:', err);
-        }
-      }
-
-      function upsertGuestRecord(rsvpData) {
-        const list = getGuestList();
-        const existingIndex = list.findIndex((item) => item.id === rsvpData.id);
-        if (existingIndex >= 0) {
-          // Preserve existing Paid/Pending status if guest edits their RSVP
-          rsvpData.paymentStatus = list[existingIndex].paymentStatus || 'Pending';
-          list[existingIndex] = rsvpData;
+      function syncWeb3FormsStatusUI() {
+        if (!web3formsStatusBadge || !web3formsKeyInput) return;
+        const activeKey = getActiveWeb3FormsKey();
+        if (activeKey) {
+          web3formsKeyInput.value = activeKey;
+          web3formsStatusBadge.textContent = 'Email Alerts Connected (Web3Forms Active)';
+          web3formsStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-glam-mint text-glam-teal border border-glam-mintDeep';
         } else {
-          rsvpData.paymentStatus = rsvpData.paymentStatus || 'Pending';
-          list.unshift(rsvpData);
-        }
-        saveGuestList(list);
-        renderCountsAndGuestList();
-      }
-
-      /**
-       * Renders live response counts, payment totals, and the Host Guest List View.
-       */
-      function renderCountsAndGuestList() {
-        const list = getGuestList();
-        let yes = 0;
-        let maybe = 0;
-        let no = 0;
-        let paidCount = 0;
-        let venmoCount = 0;
-        let applePayCount = 0;
-        let zelleCount = 0;
-
-        list.forEach((entry) => {
-          const normalizedMethod = entry.paymentMethod === 'Cash' ? 'Apple Pay' : (entry.paymentMethod || 'Venmo');
-          if (entry.attendance === "Yes, I'm in!") {
-            yes += 1;
-            if (normalizedMethod === 'Venmo') venmoCount += 1;
-            else if (normalizedMethod === 'Apple Pay') applePayCount += 1;
-            else if (normalizedMethod === 'Zelle') zelleCount += 1;
-          } else if (entry.attendance === 'Maybe') {
-            maybe += 1;
-          } else if (entry.attendance === "Can't make it") {
-            no += 1;
-          }
-
-          if (entry.paymentStatus === 'Paid') {
-            paidCount += 1;
-          }
-        });
-
-        countYesEl.textContent = String(yes);
-        countMaybeEl.textContent = String(maybe);
-        countNoEl.textContent = String(no);
-        const total = list.length;
-        totalRsvpBadge.textContent = total === 1 ? '1 RSVP logged' : `${total} RSVPs logged`;
-
-        // Update Host Revenue & Payment Split Metrics
-        if (hostConfirmedCount) hostConfirmedCount.textContent = String(yes);
-        if (hostExpectedTotal) hostExpectedTotal.textContent = `$${yes * EVENT_DETAILS.feePerPerson}`;
-        if (hostPaidTotal) hostPaidTotal.textContent = `$${paidCount * EVENT_DETAILS.feePerPerson} (${paidCount})`;
-        if (hostMethodSplit) hostMethodSplit.textContent = `Venmo: ${venmoCount} • Apple Pay: ${applePayCount} • Zelle: ${zelleCount}`;
-
-        // Render Host Guest List View cards
-        guestListContainer.innerHTML = '';
-        if (list.length === 0) {
-          guestListContainer.innerHTML = `
-            <div class="rounded-2xl bg-glam-bg/80 border border-glam-lilac p-6 text-center text-sm text-glam-muted">
-              No RSVPs logged on this device yet. Submit an RSVP above or share the invitation link with your clients!
-            </div>
-          `;
-          return;
-        }
-
-        list.forEach((guest) => {
-          const card = document.createElement('div');
-          card.className = 'rounded-2xl bg-white/95 border border-glam-lilacDeep/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
-
-          let statusClasses = 'bg-glam-mint text-glam-teal border-glam-mintDeep';
-          if (guest.attendance === 'Maybe') {
-            statusClasses = 'bg-glam-lilac text-glam-violetDark border-glam-lilacDeep';
-          } else if (guest.attendance === "Can't make it") {
-            statusClasses = 'bg-glam-pink text-glam-rose border-glam-pinkDeep';
-          }
-
-          const infoDiv = document.createElement('div');
-          infoDiv.className = 'space-y-1';
-
-          const topRow = document.createElement('div');
-          topRow.className = 'flex flex-wrap items-center gap-2';
-
-          const nameEl = document.createElement('span');
-          nameEl.className = 'font-semibold text-sm text-glam-ink';
-          nameEl.textContent = guest.name;
-
-          const statusPill = document.createElement('span');
-          statusPill.className = `px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusClasses}`;
-          statusPill.textContent = guest.attendance;
-
-          const levelPill = document.createElement('span');
-          levelPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-glam-bg text-glam-muted border border-glam-lilacDeep';
-          levelPill.textContent = guest.experienceLevel || 'First-Timer';
-
-          const displayMethod = guest.paymentMethod === 'Cash' ? 'Apple Pay' : (guest.paymentMethod || 'Venmo');
-          const payMethodPill = document.createElement('span');
-          payMethodPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-glam-lilac/60 text-glam-violetDark border border-glam-lilacDeep';
-          payMethodPill.textContent = `$50 • ${displayMethod}`;
-
-          topRow.appendChild(nameEl);
-          topRow.appendChild(statusPill);
-          topRow.appendChild(levelPill);
-          topRow.appendChild(payMethodPill);
-
-          const emailVal = guest.email || guest.contact || '';
-          const emailEl = document.createElement('p');
-          emailEl.className = 'text-xs text-glam-muted';
-          emailEl.textContent = `Email: ${emailVal}`;
-
-          infoDiv.appendChild(topRow);
-          infoDiv.appendChild(emailEl);
-
-          if (guest.notes && guest.notes.trim()) {
-            const notesEl = document.createElement('p');
-            notesEl.className = 'text-xs text-glam-ink/85 italic';
-            notesEl.textContent = `"${guest.notes.trim()}"`;
-            infoDiv.appendChild(notesEl);
-          }
-
-          const actionsWrap = document.createElement('div');
-          actionsWrap.className = 'flex items-center gap-2 self-start sm:self-center';
-
-          const isPaid = guest.paymentStatus === 'Paid';
-          const payToggleBtn = document.createElement('button');
-          payToggleBtn.type = 'button';
-          payToggleBtn.className = isPaid
-            ? 'px-3 py-1.5 rounded-xl text-[11px] font-bold bg-glam-mint text-glam-teal border border-glam-mintDeep transition cursor-pointer'
-            : 'px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-glam-bg hover:bg-glam-lilac/50 text-glam-muted border border-glam-lilacDeep transition cursor-pointer';
-          payToggleBtn.textContent = isPaid ? '✓ Paid ($50)' : 'Pending ($50)';
-          payToggleBtn.title = 'Click to toggle Paid / Pending status';
-          payToggleBtn.addEventListener('click', () => {
-            const updated = getGuestList().map((item) => {
-              if (item.id === guest.id) {
-                return {
-                  ...item,
-                  paymentStatus: item.paymentStatus === 'Paid' ? 'Pending' : 'Paid'
-                };
-              }
-              return item;
-            });
-            saveGuestList(updated);
-            renderCountsAndGuestList();
-            showToast(`Marked ${guest.name} as ${isPaid ? 'Pending' : 'Paid ($50)'}.`);
-          });
-
-          const removeBtn = document.createElement('button');
-          removeBtn.type = 'button';
-          removeBtn.className = 'px-3 py-1.5 rounded-xl text-[11px] font-semibold text-glam-rose hover:bg-glam-pink/50 border border-glam-pinkDeep transition cursor-pointer';
-          removeBtn.textContent = 'Remove';
-          removeBtn.addEventListener('click', () => {
-            const updated = getGuestList().filter((item) => item.id !== guest.id);
-            saveGuestList(updated);
-            renderCountsAndGuestList();
-            showToast(`Removed ${guest.name} from guest list.`);
-          });
-
-          actionsWrap.appendChild(payToggleBtn);
-          actionsWrap.appendChild(removeBtn);
-
-          card.appendChild(infoDiv);
-          card.appendChild(actionsWrap);
-          guestListContainer.appendChild(card);
-        });
-      }
-
-      /**
-       * Builds a neat, copyable invite + RSVP summary string.
-       */
-      function buildInviteSummary(rsvpData) {
-        const shareUrl = window.location.href;
-        const lines = [
-          `✨ Tassie’s Private Pole Dance Class — VIP Client Social | Platonik Beauty ✨`,
-          `Private Instructor: Amy Bond — PDX CEO of Pole + Dance Studios (IG: @Amythepoledancer • https://www.instagram.com/amythepoledancer/)`,
-          `Venue: Oakland Pole + Dance — 362 Grand Ave, Oakland, CA 94610 (next to the UPS Store, near Lake Merritt)`,
-          `Studio Website: https://www.poleanddancestudios.com/oak-studio`,
-          `Date & Time: ${EVENT_DETAILS.dateLabel} • ${EVENT_DETAILS.timeLabel}`,
-          `Arrival & Parking: Knock on the glass front door with the studio logo to be let in. Metered parking on Grand Ave or residential street parking via Perkins St / Staten Ave (don't leave valuables in cars).`,
-          `Class Fee: $50 per person`,
-          `• Venmo: @platonikbeauty`,
-          `• Apple Pay: (510) 697-9067`,
-          `• Zelle: (510) 697-9067`,
-          `What to Wear: Wear what makes you feel good! Short-shorts + tank, crop top, or sports bra recommended instead of leggings for skin-to-pole grip. Bodysuits, lingerie, microkinis & spicy outfits are welcome (never expected). Heels are optional—however, if worn, the studio requires Pleasers or similar stripper-style platform heels. Bring kneepads & socks if you have them, skip body lotion/oils on class day, and keep intimate areas & nipples covered per studio policy.`,
-          `Invitation Link: ${shareUrl}`
-        ];
-
-        if (rsvpData) {
-          const method = rsvpData.paymentMethod || 'Venmo';
-          const handle = PAYMENT_HANDLES[method] || '@platonikbeauty';
-          lines.push('');
-          lines.push(`--- My RSVP Details ---`);
-          lines.push(`Guest: ${rsvpData.name} (${rsvpData.email || rsvpData.contact || ''})`);
-          lines.push(`Status: ${rsvpData.attendance}`);
-          lines.push(`Experience Level: ${rsvpData.experienceLevel}`);
-          lines.push(`Preferred Payment ($50): ${method} (${handle})`);
-          if (rsvpData.notes && rsvpData.notes.trim()) {
-            lines.push(`Note / Song Request: ${rsvpData.notes.trim()}`);
-          }
-        }
-
-        return lines.join('\n');
-      }
-
-      /**
-       * Copies text to clipboard using document.execCommand('copy') fallback for iframe safety.
-       */
-      function copyTextToClipboard(text, successMsg = 'Copied to clipboard!') {
-        try {
-          const tempArea = document.createElement('textarea');
-          tempArea.value = text;
-          tempArea.setAttribute('readonly', '');
-          tempArea.style.position = 'fixed';
-          tempArea.style.top = '-9999px';
-          tempArea.style.left = '-9999px';
-          document.body.appendChild(tempArea);
-          tempArea.select();
-          tempArea.setSelectionRange(0, tempArea.value.length);
-          const ok = document.execCommand('copy');
-          document.body.removeChild(tempArea);
-
-          if (ok) {
-            showToast(successMsg);
-            return true;
-          }
-        } catch (err) {
-          console.error('Copy failed:', err);
-        }
-        showToast('Press Ctrl+C / Cmd+C to copy.');
-        return false;
-      }
-
-      /**
-       * Generates and downloads a valid .ics calendar invite file.
-       */
-      function downloadCalendarIcs(rsvpData) {
-        try {
-          const escapeIcsText = (str) =>
-            String(str || '')
-              .replace(/\\/g, '\\\\')
-              .replace(/;/g, '\\;')
-              .replace(/,/g, '\\,')
-              .replace(/\n/g, '\\n');
-
-          const uid = `platonik-beauty-oakland-${Date.now()}@platonikbeauty.local`;
-          const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-          const descriptionParts = [EVENT_DETAILS.note];
-          if (rsvpData) {
-            const method = rsvpData.paymentMethod || 'Venmo';
-            const handle = PAYMENT_HANDLES[method] || '@platonikbeauty';
-            descriptionParts.push(`Guest: ${rsvpData.name} (${rsvpData.attendance})`);
-            descriptionParts.push(`Payment Method ($50): ${method} (${handle})`);
-          }
-
-          const icsContent = [
-            'BEGIN:VCALENDAR',
-            'VERSION:2.0',
-            'PRODID:-//Platonik Beauty//VIP Client Social//EN',
-            'CALSCALE:GREGORIAN',
-            'METHOD:PUBLISH',
-            'BEGIN:VEVENT',
-            `UID:${uid}`,
-            `DTSTAMP:${nowStamp}`,
-            `DTSTART:${EVENT_DETAILS.icsStartUtc}`,
-            `DTEND:${EVENT_DETAILS.icsEndUtc}`,
-            `SUMMARY:${escapeIcsText(EVENT_DETAILS.title)}`,
-            `ORGANIZER;CN=${escapeIcsText(EVENT_DETAILS.host)}:mailto:vip@platonikbeauty.local`,
-            `LOCATION:${escapeIcsText(EVENT_DETAILS.location)}`,
-            `DESCRIPTION:${escapeIcsText(descriptionParts.join(' | '))}`,
-            'END:VEVENT',
-            'END:VCALENDAR'
-          ].join('\r\n');
-
-          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = 'Tassies-Pole-Dance-Class-Dec16.ics';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast('Calendar invite (.ics) downloaded!');
-        } catch (err) {
-          console.error('ICS download error:', err);
-          showToast('Could not generate calendar file.');
+          web3formsStatusBadge.textContent = 'Setup Needed (Paste Key)';
+          web3formsStatusBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-glam-pink text-glam-rose border border-glam-pinkDeep';
         }
       }
-
-      /**
-       * Renders the confirmation card with personalized copy, $50 payment details, and summary.
-       */
-      function renderConfirmationState(rsvpData) {
-        if (!rsvpData) return;
-
-        rsvpForm.classList.add('hidden');
-        confirmationPanel.classList.remove('hidden');
-
-        const payMethod = rsvpData.paymentMethod === 'Cash' ? 'Apple Pay' : (rsvpData.paymentMethod || 'Venmo');
-        const payHandle = PAYMENT_HANDLES[payMethod] || '@platonikbeauty';
-        if (confirmPaymentPill) {
-          confirmPaymentPill.textContent = `$50 • ${payMethod}`;
-        }
-        if (confirmPaymentNote) {
-          confirmPaymentNote.innerHTML = `Selected payment method: <strong>${payMethod} (${payHandle})</strong> • Tap any handle below to copy and send <strong>$50</strong> to lock in your spot:`;
-        }
-
-        if (rsvpData.attendance === "Yes, I'm in!") {
-          confirmBadge.textContent = 'RSVP Confirmed • See You at 3:30 PM!';
-          confirmHeading.textContent = `You’re on the list, ${rsvpData.name}!`;
-          confirmMessage.textContent = `Tassie can’t wait to dance alongside you at our VIP Client Social on Wednesday, December 16, 2026 at 3:30 PM (please arrive by 3:15 PM) at Oakland Pole + Dance (362 Grand Ave, Oakland, CA 94610 — knock on the glass door next to the UPS Store). Save the date to your calendar below!`;
-        } else if (rsvpData.attendance === 'Maybe') {
-          confirmBadge.textContent = 'Tentative RSVP Saved';
-          confirmHeading.textContent = `Got it, ${rsvpData.name} — we’ll keep you posted!`;
-          confirmMessage.textContent = `You’re marked as a Maybe for our VIP Client Social on Wednesday, December 16, 2026 at 3:30 PM at Oakland Pole + Dance (362 Grand Ave, Oakland). You can update your RSVP anytime once your schedule firms up.`;
-        } else {
-          confirmBadge.textContent = 'Response Sent';
-          confirmHeading.textContent = `We’ll miss you, ${rsvpData.name}!`;
-          confirmMessage.textContent = `Thank you for letting Tassie know! We’ll make sure you’re on the VIP invite list for the next Platonik Beauty social.`;
-        }
-
-        summaryTextBlock.textContent = buildInviteSummary(rsvpData);
-      }
-
-      /**
-       * Form submission handler with validation and localStorage persistence.
-       */
-      rsvpForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const nameVal = guestNameInput.value.trim();
-        const emailVal = guestEmailInput.value.trim();
-        const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
-        let hasError = false;
-
-        if (!nameVal) {
-          nameError.classList.remove('hidden');
-          hasError = true;
-        } else {
-          nameError.classList.add('hidden');
-        }
-
-        if (!emailVal || !isValidEmail) {
-          emailError.classList.remove('hidden');
-          hasError = true;
-        } else {
-          emailError.classList.add('hidden');
-        }
-
-        if (hasError) {
-          showToast('Please enter your full name and a valid email address.');
-          return;
-        }
-
-        const attendanceRadio = document.querySelector('input[name="attendance"]:checked');
-        const expRadio = document.querySelector('input[name="experienceLevel"]:checked');
-
-        let existingId = null;
-        try {
-          const prev = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-          if (prev && prev.id) existingId = prev.id;
-        } catch (err) {
-          existingId = null;
-        }
-
-        const rsvpData = {
-          id: existingId || `rsvp_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          name: nameVal,
-          email: emailVal,
-          attendance: attendanceRadio ? attendanceRadio.value : "Yes, I'm in!",
-          experienceLevel: expRadio ? expRadio.value : 'First-Timer',
-          paymentMethod: paymentMethodSelect ? paymentMethodSelect.value : 'Venmo',
-          notes: comfortNotesInput.value.trim(),
-          updatedAt: new Date().toISOString()
-        };
-
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(rsvpData));
-        } catch (err) {
-          console.error('Could not save RSVP to localStorage:', err);
-        }
-
-        upsertGuestRecord(rsvpData);
-        renderConfirmationState(rsvpData);
-        showToast('Your RSVP for Dec 16 has been saved!');
-      });
-
-      // Edit RSVP button restores form with saved values
-      editRsvpBtn.addEventListener('click', () => {
-        confirmationPanel.classList.add('hidden');
-        rsvpForm.classList.remove('hidden');
-        syncAttendanceCardStyles();
-      });
-
-      // Attendance radio change styling
-      document.querySelectorAll('.rsvp-radio').forEach((radio) => {
-        radio.addEventListener('change', syncAttendanceCardStyles);
-      });
-
-      // One-tap Copy Payment Handle Buttons
-      document.querySelectorAll('.copy-handle-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const handleText = btn.getAttribute('data-copy-handle');
-          const labelText = btn.getAttribute('data-copy-label') || handleText;
-          if (handleText) {
-            copyTextToClipboard(handleText, `Copied ${labelText}!`);
-          }
-        });
-      });
-
-      // Copy & Calendar Button Listeners
-      quickCopyInviteBtn.addEventListener('click', () => {
-        if (copyTextToClipboard(window.location.href, 'Invitation link copied!')) {
-          quickCopyLabel.textContent = 'Link Copied!';
-          setTimeout(() => { quickCopyLabel.textContent = 'Copy Invitation Link'; }, 2200);
-        }
-      });
-
-      confirmCopyLinkBtn.addEventListener('click', () => {
-        if (copyTextToClipboard(window.location.href, 'Invitation link copied!')) {
-          confirmCopyLinkLabel.textContent = 'Link Copied!';
-          setTimeout(() => { confirmCopyLinkLabel.textContent = 'Copy Invitation Link'; }, 2200);
-        }
-      });
-
-      copySummaryBtn.addEventListener('click', () => {
-        if (copyTextToClipboard(summaryTextBlock.textContent, 'RSVP confirmation copied!')) {
-          copySummaryLabel.textContent = 'Copied!';
-          setTimeout(() => { copySummaryLabel.textContent = 'Copy Confirmation'; }, 2200);
-        }
-      });
-
-      heroDownloadIcsBtn.addEventListener('click', () => {
-        let current = null;
-        try { current = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) {}
-        downloadCalendarIcs(current);
-      });
-
-      confirmDownloadIcsBtn.addEventListener('click', () => {
-        let current = null;
-        try { current = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) {}
-        downloadCalendarIcs(current);
-      });
-
-      // Host Guest List Panel Toggle & Export Controls
-      toggleHostPanelBtn.addEventListener('click', () => {
-        const isHidden = hostPanelSection.classList.contains('hidden');
-        if (isHidden) {
-          hostPanelSection.classList.remove('hidden');
-          toggleHostPanelLabel.textContent = 'Hide Host Guest List';
-          hostPanelSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else {
-          hostPanelSection.classList.add('hidden');
-          toggleHostPanelLabel.textContent = 'Host Guest List View';
-        }
-      });
-
-      exportCsvBtn.addEventListener('click', () => {
-        const list = getGuestList();
-        if (list.length === 0) {
-          showToast('No RSVPs to export yet.');
-          return;
-        }
-        const escapeCsv = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
-        const headers = ['Name', 'Email', 'Attendance', 'Experience Level', 'Fee', 'Payment Method', 'Payment Status', 'Notes', 'Updated At'];
-        const rows = list.map((g) => [
-          escapeCsv(g.name),
-          escapeCsv(g.email || g.contact || ''),
-          escapeCsv(g.attendance),
-          escapeCsv(g.experienceLevel),
-          escapeCsv('$50'),
-          escapeCsv(g.paymentMethod === 'Cash' ? 'Apple Pay' : (g.paymentMethod || 'Venmo')),
-          escapeCsv(g.paymentStatus || 'Pending'),
-          escapeCsv(g.notes || ''),
-          escapeCsv(g.updatedAt || '')
-        ].join(','));
-
-        const csvContent = [headers.join(','), ...rows].join('\r\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Tassies-Pole-Dance-Guest-List-Dec16.csv';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Guest list CSV exported!');
-      });
-
-      copyGuestListBtn.addEventListener('click', () => {
-        const list = getGuestList();
-        if (list.length === 0) {
-          showToast('No RSVPs to copy yet.');
-          return;
-        }
-        const formatted = list.map((g, idx) => {
-          const method = g.paymentMethod === 'Cash' ? 'Apple Pay' : (g.paymentMethod || 'Venmo');
-          return `${idx + 1}. ${g.name} (${g.email || g.contact || ''}) — ${g.attendance} | Level: ${g.experienceLevel} | $50 via ${method} [${g.paymentStatus || 'Pending'}]${g.notes ? ` | Note: ${g.notes}` : ''}`;
-        }).join('\n');
-        copyTextToClipboard(`Tassie’s Private Pole Dance Class — VIP Client Social | Platonik Beauty (Wed, Dec 16, 2026 @ 3:30 PM • Oakland Pole + Dance, 362 Grand Ave, Oakland • $50/person)\n\n${formatted}`);
-      });
-
-      clearGuestListBtn.addEventListener('click', () => {
-        saveGuestList([]);
-        renderCountsAndGuestList();
-        showToast('Local guest list cleared.');
-      });
-
-      // Hydrate saved state on page load
-      (function init() {
-        syncAttendanceCardStyles();
-        renderCountsAndGuestList();
-
-        try {
-          const savedRaw = localStorage.getItem(STORAGE_KEY);
-          if (savedRaw) {
-            const saved = JSON.parse(savedRaw);
-            if (saved && saved.name) {
-              guestNameInput.value = saved.name || '';
-              guestEmailInput.value = saved.email || saved.contact || '';
-              comfortNotesInput.value = saved.notes || '';
-
-              if (saved.attendance) {
-                const attRadio = document.querySelector(`input[name="attendance"][value="${saved.attendance.replace(/"/g, '\\"')}"]`);
-                if (attRadio) attRadio.checked = true;
-              }
-              if (saved.experienceLevel) {
-                const expRadio = document.querySelector(`input[name="experienceLevel"][value="${saved.experienceLevel}"]`);
-                if (expRadio) expRadio.checked = true;
-              }
-              if (saved.paymentMethod && paymentMethodSelect) {
-                const hydratedMethod = saved.paymentMethod === 'Cash' ? 'Apple Pay' : saved.paymentMethod;
-                paymentMethodSelect.value = hydratedMethod;
-              }
-
-              syncAttendanceCardStyles();
-              renderConfirmationState(saved);
-            }
-          }
-        } catch (err) {
-          console.error('Error hydrating saved RSVP:', err);
-        }
-      })();
-    })();
-  </script>
-</body>
-</html>
+// ... existing code ... -->
